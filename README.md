@@ -75,7 +75,7 @@ snr_eff = (speed_kmh >= 60) ? snr_db - 3 : snr_db
 | 3 or 4 users | TDM | 1 |
 | 5 or more users | CDM | 2 |
 
-![Decision map](<img width="3200" height="1360" alt="03_decision_map" src="https://github.com/user-attachments/assets/0f38659f-4e1d-405a-8e73-c27842093966" />
+(<img width="3200" height="1360" alt="03_decision_map" src="https://github.com/user-attachments/assets/0f38659f-4e1d-405a-8e73-c27842093966" />
 )
 
 A new selection takes effect only at a symbol boundary, so the scheme never changes in the middle of a symbol.
@@ -85,22 +85,21 @@ A new selection takes effect only at a symbol boundary, so the scheme never chan
 ### Symbol Timing
 
 One symbol is 8 samples of 8 chips each, or 64 clock cycles. A single 6-bit counter addresses both: `cnt[5:3]` is the sample index and `cnt[2:0]` is the chip index.
-
-![Symbol timing](<img width="3800" height="1960" alt="02_symbol_timing" src="https://github.com/user-attachments/assets/9d838f62-ec45-4d3f-beba-d3d301ade50e" />
+(<img width="3800" height="1960" alt="02_symbol_timing" src="https://github.com/user-attachments/assets/9d838f62-ec45-4d3f-beba-d3d301ade50e" />
 )
 
 ### Modulation
 
 All arithmetic is fixed-point, with an amplitude of 64 representing 1.0. Carrier values come from an 8-point sine/cosine table (`phase_table.vh`). QPSK and 16-QAM use Gray mapping.
 
-![Constellations](<img width="3800" height="1120" alt="15_constellations" src="https://github.com/user-attachments/assets/b603c3d2-055e-4f20-bc3c-1db9c308c586" />
+(<img width="3800" height="1120" alt="15_constellations" src="https://github.com/user-attachments/assets/b603c3d2-055e-4f20-bc3c-1db9c308c586" />
 )
 
 8-FSK uses 8 orthogonal tones and is detected non-coherently by selecting the correlator with the highest energy.
 
 ### Multiplexing
 
-![Multiplexing techniques](<img width="3800" height="1200" alt="16_multiplexing_techniques" src="https://github.com/user-attachments/assets/d7cdb469-ba32-4ff1-90e0-e9937979ca12" />
+(<img width="3800" height="1200" alt="16_multiplexing_techniques" src="https://github.com/user-attachments/assets/d7cdb469-ba32-4ff1-90e0-e9937979ca12" />
 )
 
 - **FDM**: each user is shifted to its own carrier (complex multiplication).
@@ -152,40 +151,40 @@ Expand a block to view its diagram.
 <details>
 <summary><b>Decision engine</b></summary>
 
-![Decision engine](<img width="3800" height="1920" alt="04_decision_engine_microarchitecture" src="https://github.com/user-attachments/assets/7044eb2d-3bf6-4e52-9ede-3da6758cef0f" />
+(<img width="3800" height="1920" alt="04_decision_engine_microarchitecture" src="https://github.com/user-attachments/assets/7044eb2d-3bf6-4e52-9ede-3da6758cef0f" />
 )
 </details>
 
 <details>
 <summary><b>Transmitter</b></summary>
 
-![Adaptive transmitter](<img width="3400" height="2000" alt="07_adaptive_tx_microarchitecture" src="https://github.com/user-attachments/assets/6af860d4-cf23-46f3-af96-2e048b18653f" />
+(<img width="3400" height="2000" alt="07_adaptive_tx_microarchitecture" src="https://github.com/user-attachments/assets/6af860d4-cf23-46f3-af96-2e048b18653f" />
 )
-![Modulator](<img width="3300" height="1920" alt="05_modulator_microarchitecture" src="https://github.com/user-attachments/assets/b9a3acd5-12b6-48ad-be76-078289c645a4" />
+(<img width="3300" height="1920" alt="05_modulator_microarchitecture" src="https://github.com/user-attachments/assets/b9a3acd5-12b6-48ad-be76-078289c645a4" />
 )
-![Multiplexer](<img width="3800" height="2080" alt="06_mux_tx_microarchitecture" src="https://github.com/user-attachments/assets/9f4a95d2-f88a-41fc-91fc-372d25afd252" />
+(<img width="3800" height="2080" alt="06_mux_tx_microarchitecture" src="https://github.com/user-attachments/assets/9f4a95d2-f88a-41fc-91fc-372d25afd252" />
 )
 </details>
 
 <details>
 <summary><b>Receiver</b></summary>
 
-![Demultiplexer](<img width="3800" height="2080" alt="08_demux_rx_microarchitecture" src="https://github.com/user-attachments/assets/63edf7ac-3399-42d1-9737-da28b1e41dd0" />
+(<img width="3800" height="2080" alt="08_demux_rx_microarchitecture" src="https://github.com/user-attachments/assets/63edf7ac-3399-42d1-9737-da28b1e41dd0" />
 )
-![Demodulator](<img width="3800" height="2400" alt="09_demodulator_microarchitecture" src="https://github.com/user-attachments/assets/9ab954c8-335b-457e-83d5-c6eb76ffff56" />
+(<img width="3800" height="2400" alt="09_demodulator_microarchitecture" src="https://github.com/user-attachments/assets/9ab954c8-335b-457e-83d5-c6eb76ffff56" />
 )
-![BER counter](<img width="3600" height="2000" alt="10_ber_counter_microarchitecture" src="https://github.com/user-attachments/assets/a9209a64-b98c-46db-98da-955ff3794517" />
+(<img width="3600" height="2000" alt="10_ber_counter_microarchitecture" src="https://github.com/user-attachments/assets/a9209a64-b98c-46db-98da-955ff3794517" />
 )
 </details>
 
 <details>
 <summary><b>Clock domain crossing</b></summary>
 
-![Asynchronous FIFO](<img width="3900" height="2120" alt="11_async_fifo_microarchitecture" src="https://github.com/user-attachments/assets/1e39bbb5-3be8-47da-8a66-d5140c69f7f2" />
+(<img width="3900" height="2120" alt="11_async_fifo_microarchitecture" src="https://github.com/user-attachments/assets/1e39bbb5-3be8-47da-8a66-d5140c69f7f2" />
 )
-![Synchronization primitives](<img width="3800" height="2760" alt="12_cdc_primitives" src="https://github.com/user-attachments/assets/494222a4-d849-407b-95c4-ee54e41ced94" />
+(<img width="3800" height="2760" alt="12_cdc_primitives" src="https://github.com/user-attachments/assets/494222a4-d849-407b-95c4-ee54e41ced94" />
 )
-![Snapshot handshake](<img width="4000" height="1960" alt="13_snapshot_handshake" src="https://github.com/user-attachments/assets/78fe96c0-b6d8-42a9-8965-2849dc69cfd2" />
+(<img width="4000" height="1960" alt="13_snapshot_handshake" src="https://github.com/user-attachments/assets/78fe96c0-b6d8-42a9-8965-2849dc69cfd2" />
 )
 </details>
 
@@ -200,7 +199,7 @@ Expand a block to view its diagram.
 
 The noise is generated with the Box-Muller method. Its standard deviation is `sigma = 362.04 * 10^(-SNR/20)`, so the SNR setting corresponds to the symbol-energy ratio Es/N0.
 
-![Channel model](<img width="3600" height="2160" alt="14_channel_model" src="https://github.com/user-attachments/assets/a64d3ffd-2847-4449-bdd2-6a761d079e0e" />
+(<img width="3600" height="2160" alt="14_channel_model" src="https://github.com/user-attachments/assets/a64d3ffd-2847-4449-bdd2-6a761d079e0e" />
 )
 
 ### Part A: Adaptive Operation
@@ -217,7 +216,7 @@ The decision engine is active. SNR is swept from 0 to 30 dB in 5 dB steps with 1
 
 "No errors observed" refers to runs of 2000 to 8004 bits per point and does not imply a BER of zero.
 
-![Adaptive scenario simulation log](<img width="1848" height="607" alt="Screenshot 2026-12-14 005450" src="https://github.com/user-attachments/assets/3493e18a-146d-4d8c-a26b-ca23ca1d01ee" />
+(<img width="1848" height="607" alt="Screenshot 2026-12-14 005450" src="https://github.com/user-attachments/assets/3493e18a-146d-4d8c-a26b-ca23ca1d01ee" />
 )
 
 ### Part B: Each Modulation Against Theory
@@ -244,7 +243,7 @@ The modulation is forced and a single user transmits. Measured values agree clos
 | 16-QAM | 18 | 16000 | 5 | 3.13e-4 | 1.68e-4 |
 
 
-![Forced modulation simulation log](<img width="1848" height="607" alt="Screenshot 2026-12-14 005450" src="https://github.com/user-attachments/assets/4c8b2c37-4fc9-4191-a4f4-25bce8eea543" />
+(<img width="1848" height="607" alt="Screenshot 2026-12-14 005450" src="https://github.com/user-attachments/assets/4c8b2c37-4fc9-4191-a4f4-25bce8eea543" />
 )
 
 ## FPGA Implementation
@@ -266,7 +265,7 @@ Post-implementation results from Vivado for `xc7a35tfgg484-1`.
 
 The receiver dominates the area: its correlator bank and energy computation use all of the DSP blocks. The design also uses 210 of 250 bonded I/Os, because chips and counters are exposed at the top level for observation.
 
-![Vivado utilization report](<img width="1608" height="497" alt="Screenshot 2026-12-10 002530" src="https://github.com/user-attachments/assets/515d6f10-e7be-4a8c-bc29-520269be8ed6" />
+(<img width="1608" height="497" alt="Screenshot 2026-12-10 002530" src="https://github.com/user-attachments/assets/515d6f10-e7be-4a8c-bc29-520269be8ed6" />
 )
 
 ### Power Estimate
@@ -279,12 +278,12 @@ The receiver dominates the area: its correlator bank and energy computation use 
 
 This is a vectorless estimate that Vivado reports with **low** confidence. It should be treated as indicative only.
 
-![Vivado power report](<img width="1178" height="552" alt="Screenshot 2026-12-10 002620" src="https://github.com/user-attachments/assets/5580ced4-9c5e-4e78-88f3-6bf7a67953fb" />
+(<img width="1178" height="552" alt="Screenshot 2026-12-10 002620" src="https://github.com/user-attachments/assets/5580ced4-9c5e-4e78-88f3-6bf7a67953fb" />
 )
 
 ### Schematic and Device View
 
-![Elaborated schematic](<img width="1550" height="534" alt="Screenshot 2026-12-10 000007" src="https://github.com/user-attachments/assets/45833bbe-be2a-42f1-99dc-e4193562c372" />
+(<img width="1550" height="534" alt="Screenshot 2026-12-10 000007" src="https://github.com/user-attachments/assets/45833bbe-be2a-42f1-99dc-e4193562c372" />
 )
 
 <p align="center"><img src="docs/images/vivado_device.png" alt="Implemented device view" width="420"></p>
