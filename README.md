@@ -28,7 +28,7 @@ A synthesizable Verilog implementation of an adaptive baseband link. The transmi
 
 ## Architecture
 
-![System architecture](<img width="3800" height="2100" alt="01_system_architecture" src="https://github.com/user-attachments/assets/8509a3f7-dafa-4439-ae25-cd875d90dc03" />
+(<img width="3800" height="2100" alt="01_system_architecture" src="https://github.com/user-attachments/assets/8509a3f7-dafa-4439-ae25-cd875d90dc03" />
 )
 
 The design is split into two clock domains:
