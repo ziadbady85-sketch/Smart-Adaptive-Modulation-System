@@ -289,8 +289,7 @@ This is a vectorless estimate that Vivado reports with **low** confidence. It sh
 (<img width="1535" height="797" alt="Screenshot 2026-12-10 000410" src="https://github.com/user-attachments/assets/71dea87c-ba6b-42e1-9f3e-237b09c3f6a5" />
 )
 
-<p align="center"><img src="<img width="1524" height="777" alt="Screenshot 2026-12-10 002432" src="https://github.com/user-attachments/assets/22de876f-69ec-493b-976c-46c226d50f34" />
-" alt="Implemented device view" width="420"></p>
+<img src="<img width="1524" height="777" alt="Screenshot 2026-12-10 002432" src="https://github.com/user-attachments/assets/22de876f-69ec-493b-976c-46c226d50f34" />
 
 ## Getting Started
 
